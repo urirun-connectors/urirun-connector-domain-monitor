@@ -20,12 +20,14 @@ from __future__ import annotations
 from typing import Any
 
 import urirun
+
+from . import _urirun_compat
 from urirun_connector_domain_monitor import host_service as _dm
 
 CONNECTOR_ID = "domain-monitor"
-MONITOR = urirun.connector(CONNECTOR_ID, scheme="monitor")
-BROWSER = urirun.connector(CONNECTOR_ID, scheme="browser")
-FLOW = urirun.connector(CONNECTOR_ID, scheme="flow")
+MONITOR = _urirun_compat.connector(CONNECTOR_ID, scheme="monitor")
+BROWSER = _urirun_compat.connector(CONNECTOR_ID, scheme="browser")
+FLOW = _urirun_compat.connector(CONNECTOR_ID, scheme="flow")
 # NB: no `log://` routes here — the `log://host/...` store is owned by the
 # sqlite-context connector. domain-monitor's flows still log internally via the host
 # backend; exposing duplicate `log://` routes only shadowed sqlite-context's in a
@@ -127,16 +129,35 @@ def urirun_bindings() -> dict[str, Any]:
     """Serializable v2 bindings for this connector (entry point: urirun.bindings)."""
     return MONITOR.bindings()
 
+@MONITOR.handler("monitor://host/doctor/query/report", isolated=True, meta={"label": "Connector readiness report"})
+def doctor() -> dict[str, Any]:
+    """Return a safe, read-only connector readiness report for CI smoke tests."""
+    return {
+        "ok": True,
+        "connector": CONNECTOR_ID,
+        "version": _connector_version(),
+        "status": "ready",
+    }
+
+
+def _connector_version() -> str:
+    try:
+        from importlib.metadata import version
+
+        return version("urirun-connector-domain-monitor")
+    except Exception:
+        return "0.1.0"
+
 
 def connector_manifest() -> dict[str, Any]:
     """Full manifest: prose from connector.manifest.json + machine fields derived
     from the @handlers (routes/uriSchemes/adapterKinds), so they can't drift."""
-    return MONITOR.manifest(urirun.load_manifest(__package__))
+    return MONITOR.manifest(_urirun_compat.load_manifest(__package__))
 
 
 def main(argv: list[str] | None = None) -> int:
     """Console-script entry point: subcommands + dispatch derived from the handlers."""
-    return MONITOR.cli(argv, manifest_prose=urirun.load_manifest(__package__))
+    return MONITOR.cli(argv, manifest_prose=_urirun_compat.load_manifest(__package__))
 
 
 if __name__ == "__main__":
