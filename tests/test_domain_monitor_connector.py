@@ -28,12 +28,13 @@ ROUTE_DNS_EXPECTED = "monitor://host/dns/query/expected"
 ROUTE_SCREENSHOT = "browser://host/page/command/screenshot"
 ROUTE_DOMAIN_CHECK = "flow://host/domain/command/check"
 ROUTE_DAILY_RUN = "flow://host/daily/command/run"
+ROUTE_DOCTOR = "monitor://host/doctor/query/report"
 
 # NB: no log:// routes — the log store is owned by the sqlite-context connector
 # (dropping the duplicate avoids an exact-URI collision in a merged registry).
 ALL_ROUTES = {
     ROUTE_HTTP, ROUTE_DNS_CURRENT, ROUTE_DNS_EXPECTED, ROUTE_SCREENSHOT,
-    ROUTE_DOMAIN_CHECK, ROUTE_DAILY_RUN,
+    ROUTE_DOMAIN_CHECK, ROUTE_DAILY_RUN, ROUTE_DOCTOR,
 }
 
 # route -> exported real-function name (the handler hydrated by python:{module,export})
@@ -44,6 +45,7 @@ ROUTE_EXPORTS = {
     ROUTE_SCREENSHOT: "screenshot",
     ROUTE_DOMAIN_CHECK: "domain_check",
     ROUTE_DAILY_RUN: "daily_run",
+    ROUTE_DOCTOR: "doctor",
 }
 
 DM_RECORDS = [{"Name": "@", "Type": "A", "Address": "203.0.113.10"}]

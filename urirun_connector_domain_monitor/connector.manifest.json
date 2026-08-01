@@ -15,6 +15,7 @@
     "flow://host/domain/command/check",
     "monitor://host/dns/query/current",
     "monitor://host/dns/query/expected",
+    "monitor://host/doctor/query/report",
     "monitor://host/http/query/status"
   ],
   "uriSchemes": [

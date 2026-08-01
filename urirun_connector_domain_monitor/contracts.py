@@ -102,4 +102,12 @@ CONTRACTS: dict[str, Contract] = {
                         "ok": True, "count": 1,
                         "results": [{"domain": "ifuri.com", "ok": True}], "executed": True}},
         )),
+
+    "monitor://host/doctor/query/report": Contract(
+        version="v1", effect="query", inp={},
+        out={"ok": "const:true", "connector": "const:domain-monitor",
+             "version": "str", "status": "const:ready"},
+        examples=({"payload": {},
+                   "result": {"ok": True, "connector": "domain-monitor",
+                              "version": "0.1.0", "status": "ready"}},)),
 }
