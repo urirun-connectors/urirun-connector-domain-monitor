@@ -1,0 +1,9 @@
+# wellmanifest.registry/toon@1 projection=DOMAIN_MONITOR_ROUTES_V1 schema=wellmanifest.registry/connectors/v1
+entries[7]{id,uri,source_kind,effects}:
+  browser://host/page/command/screenshot,browser://host/page/command/screenshot,connector,write
+  flow://host/daily/command/run,flow://host/daily/command/run,connector,write
+  flow://host/domain/command/check,flow://host/domain/command/check,connector,write
+  monitor://host/dns/query/current,monitor://host/dns/query/current,connector,read
+  monitor://host/dns/query/expected,monitor://host/dns/query/expected,connector,read
+  monitor://host/doctor/query/report,monitor://host/doctor/query/report,connector,read
+  monitor://host/http/query/status,monitor://host/http/query/status,connector,read

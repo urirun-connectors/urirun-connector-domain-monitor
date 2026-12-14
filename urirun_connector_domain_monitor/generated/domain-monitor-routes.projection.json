@@ -1,0 +1,98 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "content_sha256": "sha256:33b4b5017095545784ad1a3f02dc25486c5d6bee6b2b3cbb2198b7013b4f215f",
+      "effects": [
+        "write"
+      ],
+      "id": "browser://host/page/command/screenshot",
+      "scheme": "browser",
+      "source_id": "DOMAIN_MONITOR_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_domain_monitor/connector.manifest.json",
+      "uri": "browser://host/page/command/screenshot"
+    },
+    {
+      "content_sha256": "sha256:33b4b5017095545784ad1a3f02dc25486c5d6bee6b2b3cbb2198b7013b4f215f",
+      "effects": [
+        "write"
+      ],
+      "id": "flow://host/daily/command/run",
+      "scheme": "flow",
+      "source_id": "DOMAIN_MONITOR_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_domain_monitor/connector.manifest.json",
+      "uri": "flow://host/daily/command/run"
+    },
+    {
+      "content_sha256": "sha256:33b4b5017095545784ad1a3f02dc25486c5d6bee6b2b3cbb2198b7013b4f215f",
+      "effects": [
+        "write"
+      ],
+      "id": "flow://host/domain/command/check",
+      "scheme": "flow",
+      "source_id": "DOMAIN_MONITOR_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_domain_monitor/connector.manifest.json",
+      "uri": "flow://host/domain/command/check"
+    },
+    {
+      "content_sha256": "sha256:33b4b5017095545784ad1a3f02dc25486c5d6bee6b2b3cbb2198b7013b4f215f",
+      "effects": [
+        "read"
+      ],
+      "id": "monitor://host/dns/query/current",
+      "scheme": "monitor",
+      "source_id": "DOMAIN_MONITOR_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_domain_monitor/connector.manifest.json",
+      "uri": "monitor://host/dns/query/current"
+    },
+    {
+      "content_sha256": "sha256:33b4b5017095545784ad1a3f02dc25486c5d6bee6b2b3cbb2198b7013b4f215f",
+      "effects": [
+        "read"
+      ],
+      "id": "monitor://host/dns/query/expected",
+      "scheme": "monitor",
+      "source_id": "DOMAIN_MONITOR_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_domain_monitor/connector.manifest.json",
+      "uri": "monitor://host/dns/query/expected"
+    },
+    {
+      "content_sha256": "sha256:33b4b5017095545784ad1a3f02dc25486c5d6bee6b2b3cbb2198b7013b4f215f",
+      "effects": [
+        "read"
+      ],
+      "id": "monitor://host/doctor/query/report",
+      "scheme": "monitor",
+      "source_id": "DOMAIN_MONITOR_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_domain_monitor/connector.manifest.json",
+      "uri": "monitor://host/doctor/query/report"
+    },
+    {
+      "content_sha256": "sha256:33b4b5017095545784ad1a3f02dc25486c5d6bee6b2b3cbb2198b7013b4f215f",
+      "effects": [
+        "read"
+      ],
+      "id": "monitor://host/http/query/status",
+      "scheme": "monitor",
+      "source_id": "DOMAIN_MONITOR_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_domain_monitor/connector.manifest.json",
+      "uri": "monitor://host/http/query/status"
+    }
+  ],
+  "entry_count": 7,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "DOMAIN_MONITOR_ROUTES_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "urirun_connector_domain_monitor/connector.registry.policy",
+  "spec_sha256": "sha256:193983348ef772d3835c3b579a5765429d0f43d12e8abf4183f05314f5263bd9",
+  "target_schema": "wellmanifest.registry/connectors/v1",
+  "ttl": null
+}
